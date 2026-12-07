@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fase - Arquipélago dos Estudos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/fase.css">
+</head>
+<body class="pagina-fase">
+  <main class="fase-container">
+    <header class="topo-fase">
+      <a class="voltar-mapa" href="index.html">← Mapa das ilhas</a>
+      <span class="fase-etiqueta">JORNADA DE ESCOLHAS</span>
+    </header>
+
+    <section class="cartao-fase">
+      <div class="icone-ilha" id="icone-ilha">🏝️</div>
+      <p class="subtitulo" id="subtitulo-ilha">SUA JORNADA COMEÇA AQUI</p>
+      <h1 id="titulo-ilha">Ilha do ENEM</h1>
+      <p class="introducao" id="introducao-ilha"></p>
+
+      <div class="linha-progresso">
+        <span id="contador-pergunta">Etapa 1 de 3</span>
+        <div class="barra"><div id="progresso" class="progresso"></div></div>
+      </div>
+
+      <div class="pergunta-area">
+        <span class="tag-situacao">SITUAÇÃO</span>
+        <h2 id="pergunta"></h2>
+        <div class="opcoes" id="opcoes"></div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <button class="botao-continuar" id="continuar" hidden>Continuar →</button>
+      </div>
+    </section>
+  </main>
+  <script src="js/fase.js"></script>
+</body>
+</html>

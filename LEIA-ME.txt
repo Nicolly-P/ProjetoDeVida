@@ -1,0 +1,25 @@
+ARQUIPÉLAGO DOS ESTUDOS — PROJETO INICIAL
+
+Como executar:
+1. Extraia o arquivo ZIP.
+2. Abra a pasta no Visual Studio Code.
+3. Abra o arquivo index.html no navegador (ou use a extensão Live Server).
+
+Arquivos:
+- index.html: mapa inicial com as seis ilhas clicáveis.
+- assets/fundo.webp: imagem de fundo enviada.
+- css/style.css: tamanho do mapa e posições das áreas clicáveis.
+- js/mapa.js: comportamento do botão de ajuda.
+- fase.html: estrutura da tela de fase.
+- css/fase.css: aparência da tela de escolhas.
+- js/fase.js: textos, perguntas, alternativas, respostas e pontuação.
+
+Como ajustar as áreas clicáveis:
+No arquivo css/style.css, procure por .ilha-vestibular, .ilha-enem etc.
+Altere left, top, width e height (em porcentagem) para alinhar cada área à ilha.
+
+Como editar as perguntas:
+No arquivo js/fase.js, procure o objeto "ilhas".
+Cada ilha tem nome, ícone, introdução e uma lista de perguntas.
+Em cada alternativa, "correta: true" marca a resposta considerada correta.
+Edite os textos conforme as regras e informações oficiais do processo seletivo.
