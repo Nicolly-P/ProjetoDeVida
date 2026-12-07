@@ -114,3 +114,28 @@ body {
   .botao-redondo { font-size: 22px; }
   .area-ilha { border-width: 2px; }
 }
+
+
+/* Ilhas bloqueadas: o cadeado usa um arquivo de imagem substituível pelo desenvolvedor. */
+.area-ilha.bloqueada {
+  cursor: not-allowed;
+  background: rgba(35, 48, 65, .08);
+}
+.area-ilha.bloqueada:hover,
+.area-ilha.bloqueada:focus-visible {
+  transform: none;
+  border-color: rgba(255,255,255,.35);
+  background: rgba(35, 48, 65, .12);
+}
+.area-ilha.bloqueada span { opacity: 1; }
+.cadeado {
+  position: absolute;
+  z-index: 4;
+  width: clamp(24px, 4.2vw, 58px);
+  height: clamp(24px, 4.2vw, 58px);
+  object-fit: contain;
+  right: 4%;
+  top: 12%;
+  filter: drop-shadow(0 2px 3px #294b5b80);
+  pointer-events: none;
+}

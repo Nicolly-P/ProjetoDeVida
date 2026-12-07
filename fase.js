@@ -225,11 +225,40 @@ function mostrarResultado() {
   progresso.style.width = "100%";
   pergunta.textContent = `Você concluiu a primeira jornada da ${ilha.nome}!`;
   opcoes.innerHTML = "";
+
+  // Registra a conclusão para liberar a próxima ilha na sequência.
+  const chaveProgresso = "arquipelagoIlhasConcluidas";
+  let concluidas = [];
+  try {
+    concluidas = JSON.parse(localStorage.getItem(chaveProgresso)) || [];
+  } catch {
+    concluidas = [];
+  }
+
+  if (!concluidas.includes(chaveIlha)) {
+    concluidas.push(chaveIlha);
+    localStorage.setItem(chaveProgresso, JSON.stringify(concluidas));
+  }
+
+  const sequencia = ["enem", "sisu", "prouni", "vestibular", "pss", "parana"];
+  const indiceAtual = sequencia.indexOf(chaveIlha);
+  const proximaIlha = sequencia[indiceAtual + 1];
+
   const resultado = document.createElement("p");
   resultado.className = "feedback";
-  resultado.textContent = `Você acertou ${pontos} de ${ilha.perguntas.length} situações. Explore novamente para testar outras decisões.`;
+  resultado.textContent = `Você acertou ${pontos} de ${ilha.perguntas.length} situações.`;
   opcoes.appendChild(resultado);
-  feedback.textContent = "Continue explorando as outras ilhas para conhecer diferentes caminhos de ingresso.";
+
+  if (proximaIlha) {
+    const nomes = {
+      sisu: "Sisu", prouni: "Prouni", vestibular: "Vestibular",
+      pss: "PSS", parana: "Prova Paraná Mais"
+    };
+    feedback.textContent = `Ilha concluída! A ilha ${nomes[proximaIlha]} foi desbloqueada.`;
+  } else {
+    feedback.textContent = "Parabéns! Você concluiu todas as ilhas do arquipélago!";
+  }
+
   continuar.textContent = "Voltar ao mapa";
   continuar.hidden = false;
   continuar.onclick = () => window.location.href = "index.html";

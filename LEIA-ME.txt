@@ -23,3 +23,22 @@ No arquivo js/fase.js, procure o objeto "ilhas".
 Cada ilha tem nome, ícone, introdução e uma lista de perguntas.
 Em cada alternativa, "correta: true" marca a resposta considerada correta.
 Edite os textos conforme as regras e informações oficiais do processo seletivo.
+
+
+SISTEMA DE ILHAS BLOQUEADAS:
+- A sequência é: ENEM -> Sisu -> Prouni -> Vestibular -> PSS -> Prova Paraná Mais.
+- O ENEM começa liberado. As outras ilhas são liberadas uma por vez, ao concluir a fase anterior.
+- O progresso fica salvo no localStorage do navegador, na chave "arquipelagoIlhasConcluidas".
+- Para reiniciar o progresso durante testes, abra o Console do navegador e execute:
+  localStorage.removeItem("arquipelagoIlhasConcluidas")
+
+IMAGENS DOS CADEADOS:
+- As tags <img> já estão preparadas no index.html.
+- Os caminhos usados como espaço reservado são:
+  assets/cadeado-sisu.png
+  assets/cadeado-prouni.png
+  assets/cadeado-vestibular.png
+  assets/cadeado-pss.png
+  assets/cadeado-parana.png
+- Coloque a imagem desejada na pasta assets com o nome correspondente, ou altere o atributo src da tag <img>.
+- As imagens não foram incluídas de propósito: o desenvolvedor pode escolher e adicionar seus próprios cadeados.
